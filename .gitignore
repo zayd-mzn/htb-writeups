@@ -1,0 +1,6 @@
+.obsidian/
+__pycache__/
+*.pyc
+*.hprof
+cookies.txt
+sync-to-portfolio.py
