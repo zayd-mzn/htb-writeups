@@ -11,32 +11,32 @@ Each writeup covers: enumeration, exploitation path, privilege escalation (where
 ### Easy
 | Machine | OS | Key Techniques |
 |---------|-----|----------------|
-| [Lame](Lame-easy.md) | Linux | Samba CVE-2007-2447, command injection |
-| [Nibbles](Nibbles-easy.md) | Linux | Web enum, sudo misconfiguration |
-| [Nexus](Nexus-easy.md) | Linux | — |
-| [Orion](Orion-easy.md) | Linux | — |
-| [Reactor](Reactor-easy.md) | Linux | — |
-| [Touch](Touch-easy.md) | Linux | — |
+| [Lame](Lame-easy.md) | Linux | Samba CVE-2007-2447, username map script command injection |
+| [Nibbles](Nibbles-easy.md) | Linux | CVE-2015-6967 file upload RCE, sudo misconfiguration |
+| [Nexus](Nexus-easy.md) | Linux | Gitea repo enum, CVE-2026-38526 file upload RCE, Python `os.path.join()` traversal via raw git objects |
+| [Orion](Orion-easy.md) | Linux | CVE-2025-32432, Metasploit |
+| [Reactor](Reactor-easy.md) | Linux | CVE-2025-66478 Next.js RCE, SQLite loot, MD5 cracking, Node.js `--inspect` hijack |
+| [Touch](Touch-easy.md) | Windows | RDP, kiosk escape, MySQL UDF privilege escalation to SYSTEM |
 
 ### Medium
 | Machine | OS | Key Techniques |
 |---------|-----|----------------|
-| [DutyBound](DutyBound-medium.md) | Linux | — |
-| [Layover](Layover-medium.md) | Linux | — |
-| [Magic](Magic-medium.md) | Linux | — |
-| [Principal](Principal-medium.md) | Linux | — |
-| [Stream](Stream-medium.md) | Linux | — |
-| [Unclaimed](Unclaimed-medium.md) | Linux | — |
+| [DutyBound](DutyBound-medium.md) | Linux | IATA BCBP parser RE, error-based SQLi → PostgreSQL `COPY TO PROGRAM` RCE, X11 keystroke injection, `eval` injection via root systemd CSV processor |
+| [Layover](Layover-medium.md) | Windows | RDP, Craft CMS `.env` leak, symmetric key decryption (CRAFT_SECURITY_KEY), credential reuse |
+| [Magic](Magic-medium.md) | Linux | SQLi auth bypass, file upload extension bypass, PHP webshell |
+| [Principal](Principal-medium.md) | Linux | CVE-2026-29000 pac4j JWT forgery, exposed JWKS public key abuse |
+| [Stream](Stream-medium.md) | Linux | Spring Boot Actuator heapdump leak, XXE via lxml, Kafka/ClickHouse pivot, `/proc` race condition for root |
+| [Unclaimed](Unclaimed-medium.md) | Windows | MSSQL SQLi via AI chatbot override, server impersonation attack, `xp_cmdshell` |
 
 ### Hard
 | Machine | OS | Key Techniques |
 |---------|-----|----------------|
-| [Takeoff](Takeoff-hard.md) | Linux | — |
+| [Takeoff](Takeoff-hard.md) | Linux | Go Echo SSTI, arbitrary file read via `.File`, HMAC key recovery, QR code forgery, n8n Execute Command RCE, SUID Bash privesc |
 
 ### Insane
 | Machine | OS | Key Techniques |
 |---------|-----|----------------|
-| [Autopilot](Autopilot-insane.md) | Linux | — |
+| [Autopilot](Autopilot-insane.md) | Linux + Windows AD | WebDAV PHP webshell, FastCGI UNIX socket pivot, MySQL credential extraction, grommunio admin-api abuse, Postfix hijack → root, AD lateral movement → Domain Admin |
 
 ---
 
