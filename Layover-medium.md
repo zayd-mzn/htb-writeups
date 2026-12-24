@@ -1,16 +1,41 @@
+## 1. Recon + foothold
 
-nmap ![[Pasted image 20261003132159.png]]
-i connect to rdp with the credentials they gave us **contractor** / **Contractor2026!**
+**nmap** shows two services:
+
+```
+22/tcp   open  ssh           OpenSSH 9.6p1 Ubuntu (Ubuntu Linux; protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+Service Info: OSs: Linux, Windows
+```
+
+We're handed RDP credentials **contractor** / **Contractor2026!**, so connect in:
+
+```bash
 xfreerdp3 +clipboard /u:contractor /v:10.129.152.236 /w:1920 /h:1080
-we get this ![[Pasted image 20261003135023.png]]
-the box is connected to a wifi 
-![[Pasted image 20261003135939.png]]when connecting to the wifi we go here 
-![[Pasted image 20261003141326.png]]
-![[Pasted image 20261003155407.png]]
-![[Pasted image 20261003161137.png]]jenny,Fl1ghtDeck2026!
-![[Pasted image 20261004010038.png]]
-when logging, we find the version of the Craft cms which is 5.9.8, 
-![[Pasted image 20261005000407.png]]
+```
+
+That drops us onto the `contractor@airside-ws01` desktop (a Linux box exposing RDP). The workstation has a wireless adapter (`wlan3`) and can see a single network, **"HTB International WiFi"**.
+
+Connecting to it lands on a captive portal at `wifi.international.htb` confirming we're online. The portal page carries a staff notice:
+
+> **HTB Airways staff notice:** the HTB Airways Miles employee portal is reachable on this passenger network at `http://portal.international.htb/miles/`. Please sign in periodically to verify your Miles balance and lounge bookings.
+
+So there is other traffic on this WiFi worth capturing. Put the adapter into monitor mode and sniff:
+
+```bash
+sudo ip link set wlan3 down
+sudo iw dev wlan3 set type monitor
+sudo ip link set wlan3 up
+```
+
+Decrypting the captured traffic reveals a staff login being POSTed to `/miles/login.php` on `portal.international.htb`:
+
+```
+username,password
+jenny,Fl1ghtDeck2026!
+```
+
+Logging into the admin panel, we find the version of the Craft CMS which is **5.9.8**.
 
 ## 2. Web app recon — Craft CMS
 

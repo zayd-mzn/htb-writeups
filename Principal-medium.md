@@ -38,8 +38,6 @@ granting ourselves the `admin` role.
 Using the exposed public key, I craft a malicious session token carrying admin
 claims.
 
-![[Pasted image 20261019171533.png]]
-
 Then I inject it into the frontend from the browser console:
 
 ```js
@@ -51,9 +49,6 @@ window.location.href = '/dashboard';
 This works because the frontend simply reads whatever token is stored in
 `sessionStorage` and trusts it — and since the backend never validates the
 inner JWT's signature, the forged admin token is accepted.
-
-![[Pasted image 20261019171723.png]]
-![[Pasted image 20261019172004.png]]
 
 The admin dashboard leaks deployment credentials:
 
@@ -93,8 +88,6 @@ id
 Besides the primary group, `svc-deploy` is a member of a second group:
 **`deployers`**.
 
-![[Pasted image 20261019172606.png]]
-
 That's the lead. Now the question becomes: *what does the `deployers` group
 give us access to that a normal user wouldn't have?*
 
@@ -112,15 +105,11 @@ find / -group deployers -type d 2>/dev/null
 This points to an SSH-related directory under `/opt` that `deployers` has
 **read** access to.
 
-![[Pasted image 20261019172745.png]]
-
 ### 3.3 Reading the CA private key
 
 Inside that directory sits a file named **`ca`** — and thanks to our group
 membership, we can read it. Inspecting it shows it's an **OpenSSH private
 key**: specifically the private half of an SSH Certificate Authority.
-
-![[Pasted image 20261019180305.png]]
 
 Why this matters: an SSH CA is a single keypair used to *sign* user (or host)
 public keys. Instead of the server keeping a list of every authorized public
@@ -140,8 +129,6 @@ configuration.
 cat /etc/ssh/sshd_config
 ```
 
-![[Pasted image 20261019180625.png]]
-
 The main config pulls in drop-in files with an include directive:
 
 ```
@@ -151,8 +138,6 @@ Include /etc/ssh/sshd_config.d/*.conf
 Reading those drop-in `.conf` files reveals the key directive —
 **`TrustedUserCAKeys`** — which tells `sshd` the path to the CA *public* key
 whose signatures it will accept for user authentication:
-
-![[Pasted image 20261019180704.png]]
 
 ```
 TrustedUserCAKeys /opt/principal/ssh/ca.pub

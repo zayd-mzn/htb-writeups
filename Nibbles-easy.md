@@ -32,8 +32,6 @@ As always, we begin with a service/version scan to see what the box exposes.
 nmap -sC -sV -oN nmap/nibbles.txt 10.129.9.231
 ```
 
-![[Pasted image 20260925234923.png]]
-
 Typical findings for this box:
 
 | Port | Service | Version        | Notes                              |
@@ -50,8 +48,6 @@ Visiting the site in a browser just shows a plain "Hello world!" page — nothin
 obviously interesting on the surface. On an easy box, a bare page like this is a strong
 hint to **check the page source**, since the interesting content is often hidden in an
 HTML comment.
-
-![[Pasted image 20260925235028.png]]
 
 Viewing the source reveals a comment pointing at a directory:
 
@@ -81,8 +77,6 @@ in predictable XML files, we can go straight for them. The file
 `nibbleblog/content/private/users.xml` leaks the **admin username** — a huge head start,
 since it means we only need to figure out the password.
 
-![[Pasted image 20260926000400.png]]
-
 **2. Fuzz for hidden files/directories** with `ffuf` to map out the admin surface:
 
 ```bash
@@ -92,8 +86,6 @@ ffuf -u http://10.129.9.231/nibbleblog/FUZZ \
 
 This turns up a number of interesting endpoints, most importantly **`admin.php`** — the
 CMS login page — along with the `content/`, `plugins/`, and `themes/` directories.
-
-![[Pasted image 20260926001023.png]]
 
 ### Getting valid credentials
 
@@ -114,8 +106,6 @@ too many failed attempts, so guessing smart beats guessing hard here.)
 ### The vulnerability — CVE-2015-6967
 
 Inside the admin panel we can confirm the exact version: **Nibbleblog 4.0.3**.
-
-![[Pasted image 20260926001714.png]]
 
 This version is vulnerable to **CVE-2015-6967**, an **authenticated arbitrary file
 upload** in the **"My image" plugin**. When you upload an image through the plugin,
@@ -191,8 +181,6 @@ sudo -l
 
 reveals that `nibbler` may run a specific script **as root, with no password required**:
 
-![[Pasted image 20260926001909.png]]
-
 ```
 User nibbler may run the following commands on Nibbles:
     (root) NOPASSWD: /home/nibbler/personal/stuff/monitor.sh
@@ -214,8 +202,6 @@ unzip personal.zip
 
 Checking the permissions on the resulting script confirms the misconfiguration —
 `monitor.sh` is **writable by us**:
-
-![[Pasted image 20260926003250.png]]
 
 ### The attack
 

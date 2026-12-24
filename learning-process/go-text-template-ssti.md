@@ -182,10 +182,6 @@ PDF download          -> renders the note through a Go template
 
 Testing only the first path would miss the vulnerability.
 
-![Ticket notes input](../Pasted image 20261107131732.png)
-
-![Ticket PDF output](../Pasted image 20261107131801.png)
-
 > **Lesson:** always trace where an input is stored and where it is later consumed. A value can be inert in one endpoint and executable in another.
 
 ---
